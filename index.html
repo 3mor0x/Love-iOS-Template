@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lock Screen | 📱🤍</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="iphone-container">
+        
+        <!-- 1. شاشة القفل (Lock Screen) -->
+        <div id="lock-screen" class="ios-screen active">
+            <!-- أيقونة القفل العلوي -->
+            <div class="lock-status">🔒</div>
+            
+            <!-- الساعة والتاريخ بنمط iOS -->
+            <div class="ios-time-wrapper">
+                <p class="ios-date" id="iosDate">الجمعة، ١٤ فبراير</p>
+                <h1 class="ios-time" id="iosTime">12:00</h1>
+            </div>
+
+            <!-- الـ Widgets الكيوت على شاشة القفل -->
+            <div class="ios-widgets">
+                <div class="widget-mini">
+                    <span class="widget-emoji">❤️</span>
+                    <span class="widget-text">نبض قلبي</span>
+                </div>
+                <div class="widget-mini">
+                    <span class="widget-emoji">⏳</span>
+                    <span class="widget-text" id="daysWidget">365 يوم</span>
+                </div>
+            </div>
+
+            <!-- شريط السحب لفتح الموبايل الشهير -->
+            <div class="swipe-to-unlock" onclick="unlockIphone()">
+                <div class="swipe-arrow">＞</div>
+                <span class="swipe-text">اضغطي لفتح قلبي..</span>
+            </div>
+        </div>
+
+        <!-- 2. الشاشة الرئيسية بعد الفتح (Home Screen) -->
+        <div id="home-screen" class="ios-screen">
+            
+            <!-- الهيدر الصغير للشبكة والبطارية -->
+            <div class="ios-status-bar">
+                <span class="carrier">Love Network</span>
+                <span class="battery">100% 🔋</span>
+            </div>
+
+            <!-- ودجت الصورة الكبيرة في الهوم سكرين -->
+            <div class="ios-home-widget">
+                <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400&auto=format&fit=crop" alt="Memory" class="home-widget-img">
+                <div class="widget-overlay-text">معاكي دايماً 🤍</div>
+            </div>
+
+            <!-- شبكة التطبيقات (Apps Grid) -->
+            <div class="apps-grid">
+                <!-- تطبيق الرسالة -->
+                <div class="app-item" onclick="openApp('message-app')">
+                    <div class="app-icon message-icon">✉️</div>
+                    <span class="app-name">رسالتك</span>
+                </div>
+                
+                <!-- تطبيق الموسيقى -->
+                <div class="app-item" onclick="openApp('music-app')">
+                    <div class="app-icon music-icon">🎵</div>
+                    <span class="app-name">أغنيتنا</span>
+                </div>
+
+                <!-- تطبيق الوعود -->
+                <div class="app-item" onclick="openApp('promises-app')">
+                    <div class="app-icon promise-icon">🤝</div>
+                    <span class="app-name">عهودنا</span>
+                </div>
+            </div>
+
+            <!-- مشغل الأغنية الهادي المخفي -->
+            <audio id="ios-audio" src="song.mp3" loop></audio>
+        </div>
+
+    </div>
+
+    <!-- 3. النوافذ المنبثقة للتطبيقات (App Pop-ups) -->
+    <div id="app-overlay" class="app-overlay" onclick="closeApp()">
+        <div class="app-window" onclick="event.stopPropagation()">
+            <button class="close-app-btn" onclick="closeApp()">×</button>
+            <div id="app-content">
+                <!-- المحتوى هيتغير ديناميكياً بالجافا سكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
